@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="大手企業のコーポレートサイト・採用サイト・サービスサイトの制作実績一覧。担当領域(デザイン/コーディング)やサイト種別で絞り込みできます。">
+<title>WORKS PORTFOLIO | 制作実績一覧</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="works-mood.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">YAMADA TARO / Web Coder &amp; Director</div>
+  <nav>
+    <a href="index.html">TOP</a>
+    <a href="works.html" class="active" aria-current="page">WORKS</a>
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero" style="padding:70px 40px 40px;">
+  <div class="eyebrow">WORKS</div>
+  <h1 style="font-size:30px;">制作実績一覧</h1>
+  <p>これまでに携わったサイト制作の実績です。カテゴリで絞り込みできます。</p>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="filter-bar" role="group" aria-label="実績の絞り込み">
+    <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">ALL</button>
+    <button class="filter-btn" type="button" data-filter="corporate" aria-pressed="false">コーポレートサイト</button>
+    <button class="filter-btn" type="button" data-filter="recruit" aria-pressed="false">採用サイト</button>
+    <button class="filter-btn" type="button" data-filter="service" aria-pressed="false">サービスサイト</button>
+    <button class="filter-btn" type="button" data-filter="coding" aria-pressed="false">コーディング担当</button>
+    <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">デザイン担当</button>
+  </div>
+
+  <p class="empty-state" hidden>該当する実績はまだありません。</p>
+
+  <div class="works-grid">
+    <a class="work-card" href="work-detail.html" data-cats="corporate coding">
+      <div class="work-thumb"><img src="images/NTT-NTTグループ.png" alt="NTTグループ コーポレートサイト" loading="lazy"></div>
+      <div class="work-meta">
+        <div class="work-tags"><span class="tag">コーポレートサイト</span><span class="tag">コーディング</span></div>
+        <p class="work-title">NTTグループ コーポレートサイト</p>
+        <p class="work-sub">株式会社NTT</p>
+      </div>
+    </a>
+
+    <a class="work-card" href="work-detail.html" data-cats="corporate design">
+      <div class="work-thumb"><img src="images/NTTデータ-バリュー-エンジニア.png" alt="NTTデータ バリュー・エンジニア コーポレートサイト" loading="lazy"></div>
+      <div class="work-meta">
+        <div class="work-tags"><span class="tag">コーポレートサイト</span><span class="tag">デザイン</span></div>
+        <p class="work-title">NTTデータ バリュー・エンジニア</p>
+        <p class="work-sub">株式会社NTTデータ バリュー・エンジニア</p>
+      </div>
+    </a>
+
+    <a class="work-card" href="work-detail.html" data-cats="service coding">
+      <div class="work-thumb"><img src="images/ビズリーチ.png" alt="ビズリーチ サービスサイト" loading="lazy"></div>
+      <div class="work-meta">
+        <div class="work-tags"><span class="tag">サービスサイト</span><span class="tag">コーディング</span></div>
+        <p class="work-title">ビズリーチ</p>
+        <p class="work-sub">株式会社ビズリーチ</p>
+      </div>
+    </a>
+
+    <a class="work-card" href="work-detail.html" data-cats="corporate coding">
+      <div class="work-thumb"><img src="images/楽天カード.png" alt="楽天カード コーポレートサイト" loading="lazy"></div>
+      <div class="work-meta">
+        <div class="work-tags"><span class="tag">コーポレートサイト</span><span class="tag">コーディング</span></div>
+        <p class="work-title">楽天カード</p>
+        <p class="work-sub">楽天カード株式会社</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">&copy; 2026 YAMADA TARO</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.work-card');
+  var emptyState = document.querySelector('.empty-state');
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      var filter = btn.dataset.filter;
+      var visibleCount = 0;
+
+      cards.forEach(function (card) {
+        var cats = (card.dataset.cats || '').split(' ');
+        var show = filter === 'all' || cats.indexOf(filter) !== -1;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      emptyState.hidden = visibleCount !== 0;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

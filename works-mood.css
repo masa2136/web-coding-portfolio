@@ -1,0 +1,126 @@
+/*
+  Mood override for works.html only.
+  Source mood: design-prompts/safe-table-statement-mood.yaml
+  Color / atmosphere / shape language only — structure and copy are untouched.
+*/
+
+:root {
+  --bg: #FFF5E3;          /* base_background */
+  --fg: #66240B;          /* text_primary */
+  --muted: #8A5A3F;       /* warm secondary text (derived from text_secondary + palette warmth) */
+  --line: #EDDFC5;        /* soft warm divider, replaces hard gray line */
+  --accent: #FF0000;      /* accent_primary */
+  --card-bg: #FFFFFF;     /* surface */
+}
+
+body {
+  background: var(--bg);
+  border-top: 6px solid var(--accent);
+}
+
+.header {
+  background: rgba(255, 245, 227, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+.header .logo { color: var(--fg); font-weight: 800; }
+
+.header nav a { color: var(--muted); font-weight: 700; }
+.header nav a.active,
+.header nav a:hover { color: var(--accent); }
+
+.hero .eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 4px 16px;
+  letter-spacing: 0.1em;
+}
+
+.hero h1 { color: var(--fg); font-weight: 800; }
+.hero p { color: var(--muted); }
+
+.section-head { border-bottom: 1px solid var(--line); }
+.section-head h2 { color: var(--fg); font-weight: 800; }
+.section-head .link { color: var(--accent); font-weight: 700; }
+
+/* filter pills: warm outline default, solid red when active */
+.filter-btn {
+  background: #FFFFFF;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* cards: white surface capped with a curved accent top, floating over the warm base */
+.work-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--accent);
+  border-radius: 22px 22px 10px 10px;
+  overflow: hidden;
+}
+
+.work-card:hover {
+  box-shadow: 0 14px 28px rgba(102, 36, 11, 0.12);
+}
+
+.work-thumb {
+  background: #FFFFFF;
+  padding: 8px 8px 0;
+}
+
+.work-thumb img {
+  border-radius: 12px 12px 0 0;
+}
+
+.work-meta { padding: 14px 20px 22px; }
+
+.work-title { color: var(--fg); font-weight: 800; }
+.work-sub { color: var(--muted); }
+
+/* duotone-inspired tag chips: warm fill + brown outline, instead of flat gray pills */
+.tag {
+  color: var(--fg);
+  background: #F2E6D2;
+  border: 1px solid #D9A876;
+  font-weight: 700;
+}
+
+.footer {
+  background: #F2E6D2;
+  color: var(--muted);
+  border-top: none;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0 20px;
+}
+
+.filter-btn:focus-visible,
+.work-card:focus-visible,
+.header nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .header { padding: 16px 20px; flex-wrap: wrap; gap: 10px; }
+  .header nav a { margin-left: 0; margin-right: 18px; }
+  .hero { padding: 40px 20px 30px !important; }
+  .hero h1 { font-size: 24px !important; }
+  .section { padding: 40px 20px; }
+  .filter-bar { gap: 8px; }
+  .filter-btn { padding: 6px 12px; font-size: 12px; }
+  .works-grid { grid-template-columns: 1fr; gap: 20px; }
+}
